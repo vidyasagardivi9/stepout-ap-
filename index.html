@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Should You Even Step Out Today? 🤔</title>
+<meta name="description" content="The only traffic guide you need for Guntur, Vijayawada, Amaravati & surrounding AP areas. 100% scientific. 0% accurate."/>
+<meta property="og:title" content="Should You Even Step Out Today?"/>
+<meta property="og:description" content="A traffic survival guide for brave souls in Andhra Pradesh."/>
+<style>
+:root{
+  --yellow:#FFD600;
+  --orange:#FF6B00;
+  --red:#E63946;
+  --green:#2DC653;
+  --blue:#0077FF;
+  --purple:#7B2FBE;
+  --bg:#FFFBF0;
+  --card:#FFFFFF;
+  --text:#1A1A2E;
+  --muted:#6B7280;
+  --radius:16px;
+  --shadow:0 4px 24px rgba(0,0,0,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* HEADER */
+.hero{
+  background:linear-gradient(135deg,#FF6B00 0%,#FFD600 50%,#FF6B00 100%);
+  text-align:center;padding:40px 20px 32px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'🚗🐄🚧🛺🌶️';font-size:60px;position:absolute;top:-10px;left:-10px;
+  opacity:0.08;transform:rotate(-15deg);white-space:nowrap;letter-spacing:10px;
+}
+.hero-badge{
+  display:inline-block;background:rgba(0,0,0,0.15);color:#fff;font-size:11px;
+  font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;
+  border-radius:20px;margin-bottom:12px;
+}
+.hero h1{font-size:clamp(26px,7vw,42px);font-weight:800;color:#fff;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,0.2);}
+.hero p{color:rgba(255,255,255,0.9);font-size:15px;margin-top:10px;max-width:340px;margin-left:auto;margin-right:auto;}
+.hero-emoji{font-size:clamp(48px,12vw,72px);display:block;margin-bottom:12px;animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* MAIN */
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px;}
+
+/* SECTIONS */
+.section{background:var(--card);border-radius:var(--radius);padding:24px 20px;margin-bottom:20px;box-shadow:var(--shadow);border:1.5px solid rgba(0,0,0,0.06);}
+.section-title{font-size:18px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.section-subtitle{font-size:13px;color:var(--muted);margin-bottom:18px;}
+
+/* FORM ELEMENTS */
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
+select,input[type=time]{
+  width:100%;padding:12px 14px;border:1.5px solid #E5E7EB;border-radius:10px;
+  font-size:15px;background:#fff;color:var(--text);appearance:none;
+  -webkit-appearance:none;outline:none;transition:border-color 0.2s;
+}
+select:focus,input[type=time]:focus{border-color:var(--orange);}
+.field{margin-bottom:14px;}
+
+.btn{
+  width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:700;
+  cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;letter-spacing:0.3px;
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:linear-gradient(135deg,#FF6B00,#FFD600);color:#fff;box-shadow:0 4px 16px rgba(255,107,0,0.4);}
+.btn-secondary{background:#F3F4F6;color:var(--text);}
+.btn-share{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;margin-top:12px;font-size:14px;padding:12px;}
+
+/* RESULT CARD */
+.result{display:none;margin-top:20px;border-radius:12px;overflow:hidden;border:2px solid transparent;}
+.result.show{display:block;animation:slideUp 0.4s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+.result-header{padding:20px;text-align:center;}
+.result-verdict{font-size:clamp(20px,5vw,28px);font-weight:800;line-height:1.3;margin-bottom:8px;}
+.result-sub{font-size:14px;opacity:0.85;}
+
+.result-body{background:#fff;padding:16px 20px;}
+.result-tip{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 0;
+  border-bottom:1px solid #F3F4F6;font-size:14px;line-height:1.5;
+}
+.result-tip:last-child{border-bottom:none;}
+.tip-icon{font-size:20px;flex-shrink:0;margin-top:1px;}
+
+/* PAIN SCORE */
+.pain-bar{height:18px;border-radius:9px;background:#F3F4F6;overflow:hidden;margin:14px 0 8px;}
+.pain-fill{height:100%;border-radius:9px;transition:width 1s cubic-bezier(.17,.67,.35,1.2);background:linear-gradient(90deg,#2DC653,#FFD600,#FF6B00,#E63946);}
+.pain-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);}
+.pain-score-display{text-align:center;margin:12px 0;}
+.pain-number{font-size:52px;font-weight:800;line-height:1;}
+.pain-label{font-size:15px;font-weight:600;margin-top:4px;}
+
+/* LEAVE NOW */
+.time-result{display:none;padding:18px;border-radius:12px;margin-top:16px;text-align:center;}
+.time-result.show{display:block;animation:slideUp 0.4s ease;}
+.time-verdict{font-size:20px;font-weight:800;margin-bottom:8px;}
+.time-detail{font-size:14px;line-height:1.6;}
+
+/* SHARE CANVAS */
+#shareCanvas{display:none;}
+.share-preview{width:100%;border-radius:12px;margin-top:12px;border:1.5px solid #E5E7EB;}
+
+/* DISCLAIMER */
+.disclaimer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 32px;line-height:1.6;}
+
+/* EASTER EGG */
+.egg{cursor:pointer;user-select:none;}
+
+/* SCORE BADGE */
+.score-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 14px;
+  border-radius:20px;font-size:13px;font-weight:700;margin-bottom:8px;
+}
+
+/* ANIMATIONS */
+@keyframes shake{0%,100%{transform:rotate(0);}25%{transform:rotate(-5deg);}75%{transform:rotate(5deg);}}
+.shake{animation:shake 0.5s ease infinite;}
+
+/* SCROLL ARROW */
+.scroll-hint{text-align:center;padding:8px 0 20px;color:var(--muted);font-size:13px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">🌶️ AP Traffic Survival Guide</div>
+  <span class="hero-emoji">🤔</span>
+  <h1>Should You Even<br/>Step Out Today?</h1>
+  <p>The only traffic guide trusted by nobody, questioned by everybody, and somehow still more accurate than your gut feeling.</p>
+</div>
+
+<main>
+
+<!-- ROUTE CHECKER -->
+<div class="section">
+  <div class="section-title">🗺️ Route Checker</div>
+  <div class="section-subtitle">Enter your route. We'll tell you the hard truth.</div>
+
+  <div class="field">
+    <label>Starting From</label>
+    <select id="from">
+      <option value="">— Pick your origin —</option>
+      <option>Guntur (Old Town)</option>
+      <option>Guntur (Kothapet)</option>
+      <option>Guntur (Brodipet)</option>
+      <option>Vijayawada (Benz Circle)</option>
+      <option>Vijayawada (One Town)</option>
+      <option>Vijayawada (Governorpet)</option>
+      <option>Vijayawada (Bus Stand)</option>
+      <option>Amaravati</option>
+      <option>Mangalagiri</option>
+      <option>Tenali</option>
+      <option>Narasaraopet</option>
+      <option>Sattenapalli</option>
+      <option>Macherla</option>
+      <option>Ponnur</option>
+      <option>Repalle</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Going To</label>
+    <select id="to">
+      <option value="">— Pick your destination —</option>
+      <option>Vijayawada (Benz Circle)</option>
+      <option>Vijayawada (Bus Stand)</option>
+      <option>Vijayawada (One Town)</option>
+      <option>Guntur (Old Town)</option>
+      <option>Guntur (Kothapet)</option>
+      <option>Guntur (Brodipet)</option>
+      <option>Amaravati</option>
+      <option>Mangalagiri</option>
+      <option>Tenali</option>
+      <option>Narasaraopet</option>
+      <option>Sattenapalli</option>
+      <option>Macherla</option>
+      <option>Ponnur</option>
+      <option>Repalle</option>
+      <option>Hyderabad (brave soul)</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Travel Mode</label>
+    <select id="mode">
+      <option value="two">🛵 Two-Wheeler (battlefield ready)</option>
+      <option value="car">🚗 Car (AC on, prayers up)</option>
+      <option value="auto">🛺 Auto (fate in driver's hands)</option>
+      <option value="bus">🚌 RTC Bus (pack snacks)</option>
+      <option value="walk">🚶 Walk (respect. absolute respect.)</option>
+    </select>
+  </div>
+
+  <button class="btn btn-primary" onclick="checkRoute()">🔍 Judge My Life Choices</button>
+
+  <div class="result" id="routeResult"></div>
+</div>
+
+<!-- PAIN SCORE -->
+<div class="section">
+  <div class="section-title">😣 Traffic Pain Score</div>
+  <div class="section-subtitle">Real-time pain index, powered by vibes and local intel.</div>
+
+  <div class="field">
+    <label>Select Area</label>
+    <select id="painArea" onchange="updatePainScore()">
+      <option value="">— Pick an area —</option>
+      <option value="benz">Benz Circle, Vijayawada</option>
+      <option value="vjagov">Governorpet, Vijayawada</option>
+      <option value="vjabus">Vijayawada Bus Stand</option>
+      <option value="gnt">Guntur City (general)</option>
+      <option value="kothapet">Kothapet Junction, Guntur</option>
+      <option value="brodipet">Brodipet, Guntur</option>
+      <option value="mangalagiri">Mangalagiri Road</option>
+      <option value="amaravati">Amaravati Capital Road</option>
+      <option value="tenali">Tenali Town</option>
+      <option value="nh16">NH-16 Guntur Bypass</option>
+    </select>
+  </div>
+
+  <div id="painDisplay" style="display:none;">
+    <div class="pain-score-display">
+      <div class="pain-number" id="painNumber">0</div>
+      <div class="pain-label" id="painLabel"></div>
+    </div>
+    <div class="pain-bar">
+      <div class="pain-fill" id="painFill" style="width:0%"></div>
+    </div>
+    <div class="pain-labels"><span>Smooth 🟢</span><span>Moderate 🟡</span><span>Chaotic 🔴</span></div>
+    <div id="painJoke" style="margin-top:16px;font-size:14px;line-height:1.6;padding:12px;background:#FFF8F0;border-radius:10px;border-left:3px solid var(--orange);"></div>
+  </div>
+</div>
+
+<!-- LEAVE NOW -->
+<div class="section">
+  <div class="section-title">⏰ Should I Leave Now?</div>
+  <div class="section-subtitle">Pick your departure time. We'll issue a survival advisory.</div>
+
+  <div class="field">
+    <label>When do you plan to leave?</label>
+    <input type="time" id="leaveTime" value="08:30"/>
+  </div>
+
+  <div class="field">
+    <label>Where are you headed?</label>
+    <select id="leaveArea">
+      <option value="vja">Vijayawada</option>
+      <option value="gnt">Guntur</option>
+      <option value="amaravati">Amaravati</option>
+      <option value="mangalagiri">Mangalagiri</option>
+      <option value="tenali">Tenali</option>
+      <option value="other">Somewhere I'll regret</option>
+    </select>
+  </div>
+
+  <button class="btn btn-primary" onclick="checkLeaveTime()">🚦 Get My Survival Verdict</button>
+
+  <div class="time-result" id="timeResult"></div>
+</div>
+
+<!-- SHARE CARD -->
+<div class="section">
+  <div class="section-title">📤 Generate Share Card</div>
+  <div class="section-subtitle">For when you want to warn your family on WhatsApp.</div>
+
+  <div class="field">
+    <label>Your Situation in One Line</label>
+    <select id="shareScenario">
+      <option value="stuck">Stuck in Benz Circle. Send help. And biryani.</option>
+      <option value="nh">On NH-16. Overtook a tractor. Feeling powerful.</option>
+      <option value="cow">Delayed by a cow with excellent strategic positioning.</option>
+      <option value="rally">Political rally cancelled all plans. As usual.</option>
+      <option value="heat">42°C outside. AC died. Reconsidering everything.</option>
+      <option value="work">Road works. Third time this month. Same road.</option>
+      <option value="festival">Festival traffic. Left at 9. Arriving maybe 11. Inshallah.</option>
+      <option value="tractor">Tractor convoy on a 2-lane road. At 7am. Peak hours.</option>
+    </select>
+  </div>
+
+  <button class="btn btn-primary" onclick="generateShareCard()">🎨 Generate Meme Card</button>
+  <canvas id="shareCanvas" width="1080" height="1080"></canvas>
+  <img id="sharePreview" class="share-preview" style="display:none;"/>
+  <button class="btn btn-share" id="downloadBtn" style="display:none;" onclick="downloadCard()">📥 Save & Share on WhatsApp</button>
+</div>
+
+<!-- RANDOM WISDOM -->
+<div class="section" style="background:linear-gradient(135deg,#1A1A2E,#16213E);color:#fff;">
+  <div class="section-title" style="color:#FFD600;">🌶️ Daily AP Traffic Wisdom</div>
+  <div id="dailyWisdom" style="font-size:15px;line-height:1.7;color:rgba(255,255,255,0.9);font-style:italic;"></div>
+  <div style="margin-top:14px;">
+    <button class="btn btn-secondary" style="background:rgba(255,255,255,0.1);color:#FFD600;border:1px solid rgba(255,214,0,0.3);" onclick="newWisdom()">🔄 Another Wisdom</button>
+  </div>
+</div>
+
+</main>
+
+<div class="disclaimer">
+  ⚠️ This website is 100% satirical.<br/>
+  Traffic data is scientifically generated using vibes, WhatsApp forwards, and the author's trauma.<br/>
+  Do not sue us. We're just trying to make you smile before you sit in traffic for 45 minutes.<br/><br/>
+  Made with ❤️ and 🌶️ in Andhra Pradesh.
+</div>
+
+<script>
+const ROUTES = {
+  default:{
+    pain:5,
+    verdicts:[
+      "Technically possible. Emotionally questionable.",
+      "Your GPS will say 20 minutes. Add 25 minutes and a mild existential crisis.",
+      "Traffic is moderate. Your patience, however, may not be."
+    ],
+    tips:[
+      {icon:"💧",text:"Carry water. Lots of water. It's Andhra. You know what happens."},
+      {icon:"🎧",text:"Load a podcast. Load a backup podcast. Load a third podcast just in case."},
+      {icon:"🙏",text:"Offer prayers at the nearest temple before departure. Can't hurt."},
+      {icon:"📱",text:"Inform next of kin of expected arrival time. And a backup time."}
+    ]
+  },
+  "Vijayawada (Benz Circle)":{
+    pain:9,
+    verdicts:[
+      "Benz Circle detected. Please update your will before proceeding.",
+      "Benz Circle at this hour? Bold. Unhinged. But bold.",
+      "You are heading INTO Benz Circle. We respect the courage. We question the wisdom."
+    ],
+    tips:[
+      {icon:"🔄",text:"Benz Circle has its own gravitational pull. You may go in for 5 minutes and emerge 40 minutes later."},
+      {icon:"🐄",text:"Watch for cows. Benz Circle cows have claimed more man-hours than any consultant."},
+      {icon:"🛺",text:"Auto drivers at Benz Circle operate on a separate space-time continuum. Yield."},
+      {icon:"🗓️",text:"Consider sending a postcard to your destination instead. More reliable, lower fuel cost."}
+    ]
+  },
+  "Vijayawada (Bus Stand)":{
+    pain:8,
+    verdicts:[
+      "Vijayawada Bus Stand area: where time slows down and horns speed up.",
+      "This route has a 78% chance of you muttering 'never again' then doing it next week.",
+      "Your arrival time is when God decides. Not you. Not Google Maps."
+    ],
+    tips:[
+      {icon:"🚌",text:"Multiple RTC buses will simultaneously decide to change lanes. Breathe."},
+      {icon:"🥘",text:"On the bright side, there's excellent biryani nearby for when you finally arrive."},
+      {icon:"🎭",text:"Expect a full dramatic performance from fellow road users. It's free entertainment."},
+      {icon:"⏰",text:"Add 35 minutes to any ETA from this area. That's just science."}
+    ]
+  },
+  "Amaravati":{
+    pain:4,
+    verdicts:[
+      "Amaravati road: wide, aspirational, and occasionally confused about what it wants to be.",
+      "The road to Amaravati is fine. It's the capital itself that has existential issues.",
+      "Good road. Great views. Minimal drama. Suspicious for Andhra Pradesh."
+    ],
+    tips:[
+      {icon:"🌅",text:"Amaravati road has beautiful views of the Krishna river. Enjoy them, it's a rare gift."},
+      {icon:"🏗️",text:"Some construction is 'ongoing'. It has been ongoing since 2015. It will continue to be ongoing."},
+      {icon:"📸",text:"Stop for a photo near the capital. It looks different every 6 months depending on politics."},
+      {icon:"⛽",text:"Fill fuel before leaving. Petrol stations along this route have complicated feelings about their existence."}
+    ]
+  },
+  "Mangalagiri":{
+    pain:6,
+    verdicts:[
+      "Mangalagiri: famous for cotton sarees, Lakshmi Narasimha Swamy, and sudden traffic jams.",
+      "The temple deity sees everything, including you cutting that lane just now.",
+      "Mangalagiri traffic is moderate but spiritually significant."
+    ],
+    tips:[
+      {icon:"🕌",text:"If stuck in traffic near the temple, consider it divine intervention telling you to slow down."},
+      {icon:"👗",text:"The saree market area will add exactly 12 minutes to any journey. Plan accordingly."},
+      {icon:"🚧",text:"Roadworks between Mangalagiri and Vijayawada have been 'almost done' since 2019."},
+      {icon:"🛺",text:"Auto drivers here charge by the level of confusion they sense in you. Appear confident."}
+    ]
+  },
+  "Tenali":{
+    pain:5,
+    verdicts:[
+      "Tenali to anywhere: manageable, but brings its own unique flavour of chaos.",
+      "Tenali roads are like Tenali humour — you don't always see what's coming.",
+      "Traffic is fine until it suddenly, aggressively isn't."
+    ],
+    tips:[
+      {icon:"🌾",text:"Watch for tractors. Tenali tractors operate in formations, like a very slow air force."},
+      {icon:"🐃",text:"Buffalo sightings increase dramatically post-5pm. Nobody knows why."},
+      {icon:"🏍️",text:"Two-wheelers will overtake you from directions you didn't know existed. Accept it."},
+      {icon:"🌶️",text:"The chilli market area adds 10-15 minutes on market days. Also, your eyes will water."}
+    ]
+  },
+  "Hyderabad (brave soul)":{
+    pain:10,
+    verdicts:[
+      "HYDERABAD?! On this traffic? With THIS fuel price? Please call your family.",
+      "You are leaving AP to fight Hyderabad traffic. We cannot help you. God bless.",
+      "The journey to Hyderabad begins with optimism and ends with philosophical acceptance."
+    ],
+    tips:[
+      {icon:"🛣️",text:"NH-65 is a journey of self-discovery. Most people discover they hate long drives."},
+      {icon:"☕",text:"Stop at Miryalaguda for tea. You'll need it. You'll need three."},
+      {icon:"🌙",text:"If you left in the morning and it's evening — you're probably at Nalgonda. Godspeed."},
+      {icon:"📞",text:"Call ahead. Hyderabad traffic is a different religion. Prepare spiritually."}
+    ]
+  }
+};
+
+const MODE_COMMENTS = {
+  two:"🛵 Two-wheeler chosen. You are fast, agile, and will find lanes that don't legally exist.",
+  car:"🚗 Car selected. May your AC be strong and your patience stronger.",
+  auto:"🛺 Auto rickshaw. Your fate is now fully delegated to the driver. Surrender gracefully.",
+  bus:"🚌 RTC Bus selected. You have made peace with time. Wise. Also pack snacks.",
+  walk:"🚶 Walking?! Respect. Absolute respect. Also carry an umbrella. And sunscreen. And a will."
+};
+
+const PAIN_DATA = {
+  benz:{score:9,label:"Questionable Life Choices",joke:"Benz Circle is not a traffic junction. It is a philosophical experience. People enter as engineers and emerge as monks who have transcended time."},
+  vjagov:{score:7,label:"Significant Suffering",joke:"Governorpet at peak hour is what happens when God designed a city but forgot to add a traffic plan."},
+  vjabus:{score:8,label:"Questionable Life Choices",joke:"The bus stand area operates on chaos theory. Small decisions — like choosing that lane — have butterfly effects that ripple through all of Vijayawada."},
+  gnt:{score:6,label:"Mild Suffering",joke:"Guntur traffic is like Guntur mirchi — seems manageable until suddenly it's very, very not."},
+  kothapet:{score:7,label:"Significant Suffering",joke:"Kothapet junction: where four roads, twelve bikes, two autos, and one confused lorry driver meet to decide your afternoon."},
+  brodipet:{score:5,label:"Mild Suffering",joke:"Brodipet traffic is moderate but the lanes are more of a suggestion than a rule at this point."},
+  mangalagiri:{score:6,label:"Mild Suffering",joke:"Mangalagiri traffic pauses for temple processions, cotton deliveries, and cows with attitude. Sometimes all three simultaneously."},
+  amaravati:{score:3,label:"Tolerable Inconvenience",joke:"Amaravati's roads are wide and clean, possibly because they were built for a capital city that still can't decide if it's happening or not."},
+  tenali:{score:5,label:"Mild Suffering",joke:"Tenali traffic follows the principle that all vehicles have equal rights regardless of size, speed, or direction."},
+  nh16:{score:6,label:"Mild Suffering",joke:"NH-16: India's great equalizer. BMWs, buses, bullock carts, and one very committed cyclist, all in the same lane, all equally frustrated."}
+};
+
+const PAIN_LABELS = {1:"Absolute Peace 🧘",2:"Suspiciously Calm 🤔",3:"Tolerable Inconvenience 😐",4:"Getting There 😬",5:"Mild Suffering 😣",6:"Significant Suffering 😤",7:"Why Am I Here 😩",8:"Questionable Life Choices 😱",9:"Call Your Family 😭",10:"Full AP Drama 🔥"};
+
+const WISDOMS = [
+  "In Andhra Pradesh, traffic signals are recommendations, not requirements. — Ancient Vijayawada proverb",
+  "The shortest distance between two points is a one-way street you just turned into. — NH-16 philosophy",
+  "A man who honks continuously adds 7 minutes to his own journey. This is karma. — Benz Circle Upanishad",
+  "The cow who sits in the middle of the road has achieved what we all seek: complete indifference to urgency.",
+  "If you think you're running late, you're already late. If you think you're on time, you're late. This is Andhra traffic.",
+  "Road works in AP follow a beautiful cycle: dig, fill, dig again, annual celebrations. Circle of life.",
+  "The fastest route and the most scenic route are often the same route — both take 45 minutes.",
+  "An auto driver who says '10 minutes' exists outside the physical laws of time and space.",
+  "Festival + Rain + Road Works + Tractor = The four horsemen of Andhra traffic apocalypse.",
+  "Political rally detected. Reroute your plans, your week, and possibly your career goals.",
+  "The man who checks Google Maps and the man who doesn't both reach the same conclusion: 'This is fine.'",
+  "You cannot control traffic. You can only control your snack supply and your playlist.",
+  "Benz Circle is not a roundabout. It is a personality test.",
+  "When in doubt, blame the lorry that decided to park at the narrowest possible point.",
+  "Summer + Stuck in traffic = Finding out who you really are as a person."
+];
+
+const LEAVE_ADVICE = {
+  rush:{
+    vja:{verdict:"DO NOT LEAVE NOW 🚨",color:"#E63946",detail:"This is Vijayawada rush hour. Office-goers, school runs, auto drivers with dreams, and at least two cows are all active simultaneously. Leave in 45 minutes or accept your fate."},
+    gnt:{verdict:"PROCEED WITH CAUTION ⚠️",color:"#FF6B00",detail:"Guntur rush hour is real. Kothapet Junction is currently hosting an unofficial vehicle convention. Either leave now and suffer knowingly, or wait 30 minutes and suffer slightly less."},
+    default:{verdict:"RISKY MOVE 🎲",color:"#FF6B00",detail:"Rush hour in AP towns is not for the faint-hearted. If you must go, carry water, courage, and a podcast that goes for at least 2 hours."}
+  },
+  peak:{
+    vja:{verdict:"LEAVE IMMEDIATELY ⚡",color:"#2DC653",detail:"Pre-rush window! This is the sweet spot before Vijayawada traffic transforms into performance art. Go. Now. Don't even finish this sentence."},
+    gnt:{verdict:"SAFE DEPARTURE ✅",color:"#2DC653",detail:"Guntur traffic is manageable right now. You may actually arrive when you plan to. Enjoy this rare gift from the universe."},
+    default:{verdict:"GREEN LIGHT 🟢",color:"#2DC653",detail:"Traffic is light at this hour. Leave now and you may experience the mythical AP phenomenon of 'arriving on time'."}
+  },
+  late:{
+    vja:{verdict:"LEAVE TOMORROW ☀️",color:"#7B2FBE",detail:"After 10pm Vijayawada roads are either blissfully empty or hosting some kind of procession. The risk is balanced. We suggest biryani at home and a fresh start tomorrow."},
+    gnt:{verdict:"CONSIDER VIDEO CALLING 📹",color:"#7B2FBE",detail:"Guntur at this hour — if it's not essential, is it really essential? Your bed is making a compelling counter-argument."},
+    default:{verdict:"MAYBE TOMORROW 🌙",color:"#7B2FBE",detail:"Night traffic is lighter but also includes characters who treat roads as personal race tracks. Weigh the pros and cons carefully."}
+  },
+  afternoon:{
+    vja:{verdict:"PROCEED CAREFULLY 😬",color:"#FFD600",detail:"Vijayawada afternoon: the heat is 40°C, everyone is irritable, and Benz Circle is at a solid 7/10 chaos. If it's not urgent, 5pm will only make it worse. Enjoy the irony."},
+    gnt:{verdict:"SURVIVABLE 🤞",color:"#FFD600",detail:"Afternoon in Guntur is hot enough that you may wish you hadn't. But traffic itself is moderate. Bring water. Cold water."},
+    default:{verdict:"MANAGEABLE, BARELY 😅",color:"#FFD600",detail:"Afternoon hours are tolerable but remember: it is physically hot in AP in the afternoon. You will arrive sweaty and slightly existential."}
+  }
+};
+
+const SHARE_SCENARIOS = {
+  stuck:{title:"STUCK IN BENZ CIRCLE",sub:"Send help. And biryani.",emoji:"🔄"},
+  nh:{title:"OVERTOOK A TRACTOR",sub:"On NH-16. Peak form. Peak human.",emoji:"🚜"},
+  cow:{title:"COW BLOCKED THE ROAD",sub:"Excellent tactical positioning. 10/10.",emoji:"🐄"},
+  rally:{title:"POLITICAL RALLY",sub:"Plans cancelled. Democracy working.",emoji:"📢"},
+  heat:{title:"42°C AND AC DIED",sub:"This is fine. Everything is fine.",emoji:"🌡️"},
+  work:{title:"ROAD WORKS. AGAIN.",sub:"Same road. Third month. A classic.",emoji:"🚧"},
+  festival:{title:"FESTIVAL TRAFFIC",sub:"Left at 9AM. ETA: Unknown.",emoji:"🎊"},
+  tractor:{title:"TRACTOR CONVOY",sub:"7AM. Rush hour. A divine test.",emoji:"🌾"}
+};
+
+function getRandom(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+function checkRoute(){
+  const from=document.getElementById('from').value;
+  const to=document.getElementById('to').value;
+  const mode=document.getElementById('mode').value;
+  if(!from||!to){alert('Please select both start and destination! We need details to judge your choices. 😄');return;}
+  if(from===to){
+    showResult('routeResult',{
+      bg:'linear-gradient(135deg,#2DC653,#1a9e47)',
+      verdict:"You are going... to yourself? 🤯",
+      sub:"Congratulations. You've solved traffic. The destination is you.",
+      tips:[{icon:"🧘",text:"The journey inward requires no fuel, no patience, and zero exposure to Benz Circle."},{icon:"🏠",text:"Stay home. This is the correct answer."}],
+      modeComment:""
+    });return;
+  }
+  const toData=ROUTES[to]||ROUTES.default;
+  const pain=toData.pain+(Math.random()*2-1)|0;
+  const verdict=getRandom(toData.verdicts);
+  const tips=toData.tips;
+  const modeComment=MODE_COMMENTS[mode]||"";
+  let bg='linear-gradient(135deg,#FF6B00,#FFD600)';
+  if(pain>=8)bg='linear-gradient(135deg,#E63946,#FF6B00)';
+  else if(pain<=3)bg='linear-gradient(135deg,#2DC653,#0077FF)';
+  showResult('routeResult',{bg,verdict,sub:`${from} → ${to}`,tips,modeComment,pain});
+}
+
+function showResult(id,data){
+  const el=document.getElementById(id);
+  const painText=data.pain?`<div style="background:rgba(0,0,0,0.15);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:13px;font-weight:600;">Pain Score: ${data.pain}/10 — ${PAIN_LABELS[Math.min(10,Math.max(1,data.pain))]||''}</div>`:'';
+  el.innerHTML=`
+    <div style="background:${data.bg};border-radius:12px 12px 0 0;padding:20px;color:#fff;">
+      <div class="result-verdict">${data.verdict}</div>
+      <div class="result-sub">${data.sub}</div>
+      ${painText}
+      ${data.modeComment?`<div style="margin-top:10px;font-size:13px;opacity:0.9;padding:8px;background:rgba(0,0,0,0.12);border-radius:8px;">${data.modeComment}</div>`:''}
+    </div>
+    <div class="result-body">
+      ${data.tips.map(t=>`<div class="result-tip"><span class="tip-icon">${t.icon}</span><span>${t.text}</span></div>`).join('')}
+    </div>
+  `;
+  el.className='result show';
+  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function updatePainScore(){
+  const area=document.getElementById('painArea').value;
+  if(!area)return;
+  const data=PAIN_DATA[area];
+  if(!data)return;
+  const display=document.getElementById('painDisplay');
+  display.style.display='block';
+  const num=document.getElementById('painNumber');
+  const label=document.getElementById('painLabel');
+  const fill=document.getElementById('painFill');
+  const joke=document.getElementById('painJoke');
+  const score=Math.min(10,Math.max(1,data.score+(Math.random()*1.5-0.75)|0));
+  let color='#2DC653';
+  if(score>=8)color='#E63946';
+  else if(score>=6)color='#FF6B00';
+  else if(score>=4)color='#FFD600';
+  num.textContent=score;
+  num.style.color=color;
+  label.textContent=PAIN_LABELS[score]||data.label;
+  label.style.color=color;
+  fill.style.width=(score*10)+'%';
+  joke.textContent=data.joke;
+  display.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function checkLeaveTime(){
+  const timeVal=document.getElementById('leaveTime').value;
+  const area=document.getElementById('leaveArea').value;
+  if(!timeVal)return;
+  const [h]=timeVal.split(':').map(Number);
+  let period;
+  if((h>=7&&h<=9)||(h>=17&&h<=20))period='rush';
+  else if(h>=5&&h<7)period='peak';
+  else if(h>=21||h<5)period='late';
+  else period='afternoon';
+  const lookup=LEAVE_ADVICE[period];
+  const advice=(lookup[area]||lookup['gnt']||lookup.default)||{verdict:"Just go, it'll be fine.",color:"#2DC653",detail:"Traffic data unavailable. Trust your gut. (Disclaimer: gut has 34% accuracy.)"};
+  const el=document.getElementById('timeResult');
+  el.innerHTML=`
+    <div style="background:${advice.color}15;border:2px solid ${advice.color}40;border-radius:12px;padding:16px;">
+      <div style="font-size:22px;font-weight:800;color:${advice.color};margin-bottom:8px;">${advice.verdict}</div>
+      <div style="font-size:14px;line-height:1.6;color:#374151;">${advice.detail}</div>
+      <div style="margin-top:12px;font-size:12px;color:#9CA3AF;">For ${timeVal} departure · ${getAreaName(area)}</div>
+    </div>
+  `;
+  el.className='time-result show';
+  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function getAreaName(v){const m={vja:'Vijayawada',gnt:'Guntur',amaravati:'Amaravati',mangalagiri:'Mangalagiri',tenali:'Tenali',other:'Somewhere out there'};return m[v]||v;}
+
+function generateShareCard(){
+  const scenario=document.getElementById('shareScenario').value;
+  const data=SHARE_SCENARIOS[scenario];
+  const canvas=document.getElementById('shareCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=1080,H=1080;
+  canvas.width=W;canvas.height=H;
+
+  // Background
+  const grad=ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,'#FF6B00');
+  grad.addColorStop(0.5,'#FFD600');
+  grad.addColorStop(1,'#FF6B00');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+
+  // White card
+  ctx.fillStyle='rgba(255,255,255,0.15)';
+  roundRect(ctx,60,60,W-120,H-120,40);
+
+  // Top label
+  ctx.fillStyle='rgba(0,0,0,0.25)';
+  ctx.font='bold 28px -apple-system, sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('SHOULD YOU EVEN STEP OUT TODAY?',W/2,160);
+
+  // Emoji
+  ctx.font=`${200}px serif`;
+  ctx.textAlign='center';
+  ctx.fillText(data.emoji,W/2,420);
+
+  // Title
+  ctx.fillStyle='#1A1A2E';
+  ctx.font='bold 72px -apple-system, sans-serif';
+  ctx.textAlign='center';
+  wrapText(ctx,data.title,W/2,530,W-160,80);
+
+  // Sub
+  ctx.fillStyle='#374151';
+  ctx.font='36px -apple-system, sans-serif';
+  wrapText(ctx,data.sub,W/2,680,W-200,48);
+
+  // Bottom
+  ctx.fillStyle='rgba(0,0,0,0.3)';
+  ctx.font='bold 28px -apple-system, sans-serif';
+  ctx.fillText('🌶️ Andhra Pradesh Traffic Report',W/2,920);
+  ctx.font='24px -apple-system, sans-serif';
+  ctx.fillStyle='rgba(0,0,0,0.2)';
+  ctx.fillText('100% Scientific. 0% Accurate.',W/2,970);
+
+  const imgData=canvas.toDataURL('image/png');
+  const preview=document.getElementById('sharePreview');
+  const dlBtn=document.getElementById('downloadBtn');
+  preview.src=imgData;preview.style.display='block';
+  dlBtn.style.display='block';
+  preview.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();ctx.fill();
+}
+
+function wrapText(ctx,text,x,y,maxW,lineH){
+  const words=text.split(' ');let line='';
+  for(let i=0;i<words.length;i++){
+    const test=line+words[i]+' ';
+    if(ctx.measureText(test).width>maxW&&i>0){ctx.fillText(line,x,y);line=words[i]+' ';y+=lineH;}
+    else line=test;
+  }
+  ctx.fillText(line,x,y);
+}
+
+function downloadCard(){
+  const canvas=document.getElementById('shareCanvas');
+  const a=document.createElement('a');
+  a.download='ap-traffic-card.png';
+  a.href=canvas.toDataURL('image/png');
+  a.click();
+}
+
+function newWisdom(){
+  document.getElementById('dailyWisdom').textContent='"'+getRandom(WISDOMS)+'"';
+}
+
+// Init
+newWisdom();
+</script>
+</body>
+</html>

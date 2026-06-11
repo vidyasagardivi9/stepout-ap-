@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guntur Live Traffic Tracker</title>
+
+  <link rel="stylesheet" href="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps-web.min.css" />
+  <script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps-web.min.js"></script>
+  <script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/services/services-web.min.js"></script>
+  <style>
+    .mapboxgl-map,.tt-map{position:relative;overflow:hidden;background:#e5e0d8}
+    .mapboxgl-canvas-container,.tt-map canvas{position:absolute;top:0;left:0}
+    .mapboxgl-canvas{position:absolute;left:0;top:0}
+    .mapboxgl-ctrl-group{background:#fff;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+    .mapboxgl-ctrl button{width:29px;height:29px;display:block;padding:0;outline:none;border:0;cursor:pointer;background:#fff}
+    .mapboxgl-ctrl-zoom-in .mapboxgl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cpath stroke='%23333' stroke-width='2' d='M14.5 8.5v12M8.5 14.5h12'/%3E%3C/svg%3E")}
+    .mapboxgl-ctrl-zoom-out .mapboxgl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cpath stroke='%23333' stroke-width='2' d='M8.5 14.5h12'/%3E%3C/svg%3E")}
+    .mapboxgl-missing-css{display:none}
+  </style>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f0;
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 0.5px solid rgba(0,0,0,0.1);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    header h1 {
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    header p {
+      font-size: 12px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #1D9E75;
+      border-radius: 50%;
+      animation: blink 1.4s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    #map {
+      width: 100%;
+      height: calc(100vh - 56px - 140px);
+      min-height: 380px;
+    }
+
+    .stats-bar {
+      background: #fff;
+      border-top: 0.5px solid rgba(0,0,0,0.1);
+      padding: 10px 20px;
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: #f5f5f0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      min-width: 120px;
+      flex-shrink: 0;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .legend {
+      background: #fff;
+      border-top: 0.5px solid rgba(0,0,0,0.08);
+      padding: 8px 20px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .legend-line {
+      width: 20px;
+      height: 4px;
+      border-radius: 2px;
+    }
+
+    .incident-popup {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .incident-popup strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      font-size: 12px;
+      padding: 5px 12px;
+      border: 0.5px solid rgba(0,0,0,0.2);
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    button:hover { background: #f0f0f0; }
+
+    select {
+      font-size: 12px;
+      padding: 5px 8px;
+      border: 0.5px solid rgba(0,0,0,0.2);
+      background: #fff;
+      border-radius: 6px;
+      color: #333;
+    }
+
+    #clock { font-size: 12px; color: #666; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Guntur live traffic</h1>
+    <p id="clock">Andhra Pradesh</p>
+  </div>
+  <div class="controls">
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      <span>Live</span>
+    </div>
+    <select id="map-style" onchange="changeStyle()">
+      <option value="basic_main">Default</option>
+      <option value="hybrid_main">Satellite</option>
+      <option value="night_main">Night</option>
+    </select>
+    <button onclick="locateUser()">My location</button>
+    <button onclick="refreshIncidents()">Refresh</button>
+  </div>
+</header>
+
+<div id="map"></div>
+
+<div class="stats-bar">
+  <div class="stat-card">
+    <div class="stat-label">Incidents</div>
+    <div class="stat-value" id="stat-incidents">—</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Road closures</div>
+    <div class="stat-value" id="stat-closures">—</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Traffic jams</div>
+    <div class="stat-value" id="stat-jams">—</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Last updated</div>
+    <div class="stat-value" style="font-size:13px;" id="stat-time">—</div>
+  </div>
+</div>
+
+<div class="legend">
+  <span style="font-size:12px; color:#888; margin-right:4px;">Traffic flow:</span>
+  <div class="legend-item"><span class="legend-line" style="background:#1D9E75;"></span> Free flow</div>
+  <div class="legend-item"><span class="legend-line" style="background:#EF9F27;"></span> Slow</div>
+  <div class="legend-item"><span class="legend-line" style="background:#E24B4A;"></span> Heavy</div>
+  <div class="legend-item"><span class="legend-line" style="background:#7F77DD;"></span> Standstill</div>
+</div>
+
+<script>
+const API_KEY = 'F0mK4aZTm9AjeR0dhomikZZfFY63VFvI';
+const GUNTUR_CENTER = [16.3072, 80.4450];
+
+let map = tt.map({
+  key: API_KEY,
+  container: 'map',
+  center: [GUNTUR_CENTER[1], GUNTUR_CENTER[0]],
+  zoom: 13,
+  style: 'tomtom://vector/1/basic_main'
+});
+
+map.addControl(new tt.NavigationControl());
+map.addControl(new tt.ScaleControl());
+
+map.on('load', () => {
+  addTrafficFlow();
+  addTrafficIncidents();
+  refreshIncidents();
+});
+
+function addTrafficFlow() {
+  map.addLayer({
+    id: 'traffic-flow',
+    type: 'raster',
+    source: {
+      type: 'raster',
+      tiles: [
+        `https://api.tomtom.com/traffic/map/4/tile/flow/relative0/{z}/{x}/{y}.png?key=${API_KEY}&thickness=10`
+      ],
+      tileSize: 256
+    },
+    paint: { 'raster-opacity': 0.85 }
+  });
+}
+
+function addTrafficIncidents() {
+  map.addLayer({
+    id: 'traffic-incidents',
+    type: 'raster',
+    source: {
+      type: 'raster',
+      tiles: [
+        `https://api.tomtom.com/traffic/map/4/tile/incidents/s3/{z}/{x}/{y}.png?key=${API_KEY}`
+      ],
+      tileSize: 256
+    },
+    paint: { 'raster-opacity': 0.9 }
+  });
+}
+
+function refreshIncidents() {
+  const bbox = `${GUNTUR_CENTER[1] - 0.15},${GUNTUR_CENTER[0] - 0.12},${GUNTUR_CENTER[1] + 0.15},${GUNTUR_CENTER[0] + 0.12}`;
+
+  fetch(`https://api.tomtom.com/traffic/services/5/incidentDetails?key=${API_KEY}&bbox=${bbox}&fields={incidents{type,geometry{type,coordinates},properties{iconCategory,magnitudeOfDelay,events{description,code,iconCategory},startTime,endTime,from,to,length,delay,roadNumbers,timeValidity}}}&language=en-GB&categoryFilter=0,1,2,3,4,5,6,7,8,9,10,11&timeValidityFilter=present`)
+    .then(r => r.json())
+    .then(data => {
+      const incidents = data.incidents || [];
+      const closures = incidents.filter(i => i.properties?.iconCategory === 6).length;
+      const jams = incidents.filter(i => [1,10].includes(i.properties?.iconCategory)).length;
+
+      document.getElementById('stat-incidents').textContent = incidents.length;
+      document.getElementById('stat-closures').textContent = closures;
+      document.getElementById('stat-jams').textContent = jams;
+      document.getElementById('stat-time').textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+      addIncidentMarkers(incidents);
+    })
+    .catch(() => {
+      document.getElementById('stat-time').textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    });
+}
+
+const incidentMarkers = [];
+
+function addIncidentMarkers(incidents) {
+  incidentMarkers.forEach(m => m.remove());
+  incidentMarkers.length = 0;
+
+  incidents.forEach(incident => {
+    const coords = incident.geometry?.coordinates;
+    if (!coords) return;
+
+    let lng, lat;
+    if (incident.geometry.type === 'Point') {
+      [lng, lat] = coords;
+    } else if (coords[0]) {
+      [lng, lat] = Array.isArray(coords[0]) ? coords[0] : coords;
+    }
+    if (!lng || !lat) return;
+
+    const props = incident.properties || {};
+    const desc = props.events?.[0]?.description || 'Traffic incident';
+    const from = props.from || '';
+    const to = props.to || '';
+
+    const el = document.createElement('div');
+    el.style.cssText = 'width:20px;height:20px;background:#E24B4A;border:2px solid white;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;font-weight:600;';
+    el.textContent = '!';
+
+    const popup = new tt.Popup({ offset: 14 }).setHTML(`
+      <div class="incident-popup">
+        <strong>${desc}</strong>
+        ${from ? `<span>From: ${from}</span><br/>` : ''}
+        ${to ? `<span>To: ${to}</span><br/>` : ''}
+        ${props.delay ? `<span>Delay: ~${Math.round(props.delay / 60)} min</span>` : ''}
+      </div>
+    `);
+
+    const marker = new tt.Marker({ element: el })
+      .setLngLat([lng, lat])
+      .setPopup(popup)
+      .addTo(map);
+
+    incidentMarkers.push(marker);
+  });
+}
+
+function changeStyle() {
+  const style = document.getElementById('map-style').value;
+  map.setStyle(`tomtom://vector/1/${style}`);
+  map.once('style.load', () => {
+    addTrafficFlow();
+    addTrafficIncidents();
+  });
+}
+
+function locateUser() {
+  navigator.geolocation.getCurrentPosition(pos => {
+    map.flyTo({ center: [pos.coords.longitude, pos.coords.latitude], zoom: 15 });
+  }, () => alert('Location access denied.'));
+}
+
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent =
+    'Andhra Pradesh · ' +
+    now.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) +
+    ' · ' +
+    now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+
+setInterval(updateClock, 1000);
+setInterval(refreshIncidents, 90000);
+updateClock();
+</script>
+
+</body>
+</html>
